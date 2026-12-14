@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Google tag (gtag.js) · 방문자 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6SFDD7QLC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6SFDD7QLC7');
+</script>
+<script>
+/* 가벼운 클릭 이벤트 추적: gtag가 없으면 조용히 넘어간다. */
+(function(){
+  function track(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  window.cmTrack = track;
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (href.indexOf('ctee.kr') !== -1) { track('store_click', {store: 'ctee', link_url: href, link_text: label}); return; }
+      if (href.indexOf('kmong.com') !== -1) { track('store_click', {store: 'kmong', link_url: href, link_text: label}); return; }
+      if (href.indexOf('shift-pay-calculator') !== -1) { track('tool_switch', {to_tool: 'shift-pay-calculator'}); return; }
+      if (href.indexOf('shift-calendar-generator') !== -1) { track('tool_switch', {to_tool: 'shift-calendar-generator'}); return; }
+      if (href.indexOf('rent-tax-refund-calculator') !== -1) { track('tool_switch', {to_tool: 'rent-tax-refund-calculator'}); return; }
+    }
+    var b = t && t.closest ? t.closest('button') : null;
+    if (b) {
+      if (b.hasAttribute('data-tab')) { track('tab_switch', {tab: b.getAttribute('data-tab')}); return; }
+      if (b.hasAttribute('data-fill')) { track('preset_click', {preset: b.getAttribute('data-fill') + '=' + b.getAttribute('data-val'), tab: CURTAB}); return; }
+      if (b.hasAttribute('data-dir')) { track('direction_switch', {dir: b.getAttribute('data-dir')}); return; }
+      if (b.id === 'copyCv' || b.id === 'copyRn' || b.id === 'copyCpm') { track('copy_result', {tab: CURTAB}); return; }
+    }
+    var cb = t && t.closest ? t.closest('input[type="checkbox"]') : null;
+    if (cb && cb.hasAttribute('data-chk')) { track('option_toggle', {option: cb.getAttribute('data-chk'), tab: CURTAB}); return; }
+  }, true);
+  var CURTAB = 'convert';
+  window.cmSetTab = function(t){ CURTAB = t; };
+})();
+</script>
+<title>전세·월세 전환율 계산기 | 법정 상한 5.25%·갱신 5%·전세대출 이자 비교 (무료)</title>
+<meta name="description" content="보증금을 월세로 바꿀 때 법정 전환율(연 5.25%, 기준금리 3.25%+2%)을 넘는지 바로 확인하세요. 계약갱신 5% 상한, 전세대출 이자와 월세 총주거비(보증금 기회비용·월세 세액공제 포함) 비교까지 한 화면에서 계산합니다. 설치 없이 무료." />
+<meta name="author" content="치킨무야" />
+<meta name="theme-color" content="#3182f6" />
+<link rel="canonical" href="https://chickenmuya.github.io/jeonse-wolse-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://chickenmuya.github.io/jeonse-wolse-calculator/" />
+<meta property="og:image" content="https://chickenmuya.github.io/jeonse-wolse-calculator/og-image.png" />
+<meta property="og:image:alt" content="전세·월세 전환율 계산기 화면" />
+<meta property="og:site_name" content="치킨무야 무료 웹툴" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="전세·월세 전환율 계산기 (법정 상한 5.25%·갱신 5%·전세대출 비교)" />
+<meta property="og:description" content="보증금→월세 전환 시 법정 상한 5.25% 초과 여부, 계약갱신 5% 상한, 전세대출 이자 vs 월세 총주거비를 한 번에 계산합니다. 무료." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://chickenmuya.github.io/jeonse-wolse-calculator/og-image.png" />
+<meta name="twitter:title" content="전세·월세 전환율 계산기" />
+<meta name="twitter:description" content="법정 전환율 5.25%(기준금리 3.25%+2%)·갱신 5% 상한·전세대출 이자 비교까지. 보증금 1억이면 월세 얼마가 상한인지 바로 확인. 무료." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"전세·월세 전환율 계산기","inLanguage":"ko","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"보증금을 월세로 전환할 때 적용되는 법정 전환율(연 5.25%, 한국은행 기준금리 3.25%+2%)과 계약갱신 5% 상한을 계산하고, 전세대출 이자와 월세 총주거비를 비교하는 무료 도구","author":{"@type":"Person","name":"치킨무야"}}
+</script>
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#ffffff; --ink:#191f28; --ink2:#333d4b; --sub:#6b7684; --sub2:#8b95a1;
+    --line:#e5e8eb; --line2:#f2f4f6; --blue:#3182f6; --blue2:#1b64da; --weak:#e8f3ff;
+    --green:#0aa678; --green-weak:#e6f8f3; --red:#f04452; --red-weak:#fff1f2;
+    --amber:#b45309; --amber-weak:#fff7e6;
+    --r:20px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(25,31,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.5;
+    letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", Pretendard, "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{margin:0; letter-spacing:-.03em}
+  button{font-family:inherit}
+  select,input{font-family:inherit}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ── hero ── */
+  .hero{background:radial-gradient(130% 130% at 12% 0%, #dbeaff 0%, #eaf2fb 46%, #f2f4f6 100%); padding:38px 0 22px}
+  .hero-inner{max-width:1120px;margin:0 auto;padding:0 20px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue2);
+    border:1px solid rgba(49,130,246,.24);font-weight:700;font-size:12px;
+    padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(49,130,246,.12);
+  }
+  .badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);font-style:normal}
+  h1{font-size:clamp(25px,5.6vw,34px);line-height:1.26;font-weight:800;margin:14px 0 10px}
+  .lede{margin:0;max-width:620px;color:#4e5968;font-size:14.5px;line-height:1.62}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .hero-stats span{
+    font-size:11.5px;font-weight:700;color:#4e5968;background:rgba(255,255,255,.8);
+    border:1px solid rgba(255,255,255,.9);padding:6px 10px;border-radius:9px;
+  }
+
+  /* ── layout ── */
+  .wrap{max-width:1120px;margin:0 auto;padding:14px 20px 72px}
+  .tabs{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:15px;padding:5px;
+    box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .tabs button{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    border:0;background:transparent;border-radius:11px;padding:11px 6px;
+    font-size:12.5px;font-weight:800;color:var(--sub);cursor:pointer;
+    letter-spacing:-.02em;transition:background .15s,color .15s;line-height:1.25;text-align:center;
+  }
+  .tabs button .num{
+    display:grid;place-items:center;width:17px;height:17px;border-radius:6px;flex:none;
+    background:#f1f3f5;color:var(--sub2);font-size:10px;font-weight:800;
+  }
+  .tabs button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
+  .tabs button[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
+  .app{display:grid;gap:14px}
+  .col{display:grid;gap:14px;min-width:0}
+  .app > *{min-width:0}
+  @media (min-width:1000px){
+    .app{grid-template-columns:392px minmax(0,1fr);align-items:start;gap:18px}
+  }
+
+  /* ── cards ── */
+  .card{
+    background:var(--card); border-radius:var(--r); padding:20px 18px;
+    box-shadow:var(--shadow); border:1px solid rgba(229,232,235,.9);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .card-head h2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800}
+  .step{
+    display:grid;place-items:center;width:22px;height:22px;border-radius:8px;
+    background:var(--weak);color:var(--blue2);font-size:11.5px;font-weight:800;letter-spacing:0;flex:none;
+  }
+  .head-note{font-size:11.5px;color:var(--sub2);font-weight:700;white-space:nowrap}
+  .divider{height:1px;background:var(--line2);margin:16px 0 14px}
+
+  /* ── fields ── */
+  .field{min-width:0}
+  .field + .field{margin-top:11px}
+  .field label,.flabel{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ctl{
+    width:100%;min-width:0;background:#f9fafb;border:1.5px solid var(--line);border-radius:12px;
+    padding:11px 12px;font-size:16px;font-weight:700;color:var(--ink);outline:none;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .ctl:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  select.ctl{
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b7684' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;
+  }
+  input[type="date"].ctl{font-size:14px;padding:10px 12px}
+  .money{position:relative}
+  .money input{padding-right:30px}
+  .money .unit{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font-size:12.5px;font-weight:700;color:var(--sub2);pointer-events:none;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .wchip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;
+    font-size:11.5px;font-weight:800;color:#4e5968;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .wchip:hover{border-color:#c9d2dc;background:#fbfcfd}
+  .wchip[aria-pressed="true"]{border-color:var(--blue);background:#f5f9ff;color:var(--blue2)}
+  .note{margin:10px 0 0;font-size:11.5px;color:var(--sub2);line-height:1.65}
+  .note b{color:#4e5968;font-weight:800}
+  .note + .field, .note + .divider, .note + .grid2{margin-top:12px}
+
+  /* ── segmented (direction) ── */
+  .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#f2f4f6;border-radius:12px;padding:4px}
+  .seg button{
+    border:0;background:transparent;border-radius:9px;padding:9px 6px;cursor:pointer;
+    font-size:12px;font-weight:800;color:var(--sub);letter-spacing:-.02em;line-height:1.3;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--blue2);box-shadow:0 1px 4px rgba(25,31,40,.1)}
+
+  /* ── switch rows ── */
+  .sw{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;cursor:pointer;
+    transition:border-color .15s,background .15s;
+  }
+  .sw + .sw{margin-top:8px}
+  .sw input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+  .sw span{font-size:12.5px;font-weight:700;color:#4e5968;line-height:1.45}
+  .sw span small{display:block;font-size:10.5px;font-weight:700;color:var(--sub2);margin-top:2px}
+  .sw:has(input:checked){border-color:rgba(49,130,246,.55);background:#f5f9ff}
+  .sw:has(input:checked) span{color:var(--blue2)}
+
+  /* ── result ── */
+  .card-result{padding:22px 19px 20px}
+  .res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .res-top h2{font-size:13px;font-weight:800;color:var(--sub)}
+  .res-tag{font-size:11px;font-weight:800;color:var(--sub2);background:#f2f4f6;border-radius:8px;padding:4px 8px;white-space:nowrap}
+  .res-amount{
+    font-size:clamp(28px,7.4vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.12;
+    font-variant-numeric:tabular-nums;margin:8px 0 0;color:var(--ink);
+  }
+  .res-amount.blue{color:var(--blue2)}
+  .res-amount.green{color:var(--green)}
+  .res-amount.red{color:var(--red)}
+  .res-amount em{font-style:normal;font-size:16px;font-weight:800;margin-right:3px;color:var(--sub)}
+  .res-sub{margin:8px 0 0;font-size:12px;color:var(--sub);font-weight:700;line-height:1.55}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  .tile{background:#f7f9fb;border:1px solid var(--line2);border-radius:12px;padding:10px 9px;min-width:0}
+  .tile span{display:block;font-size:10.5px;font-weight:700;color:var(--sub2);line-height:1.3}
+  .tile b{display:block;margin-top:3px;font-size:13.5px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .tile b.blue{color:var(--blue2)} .tile b.green{color:var(--green)} .tile b.red{color:var(--red)} .tile b.dim{color:var(--sub2)}
+  .banner{
+    margin-top:12px;padding:11px 12px;border-radius:12px;font-size:11.5px;font-weight:700;line-height:1.62;
+    background:var(--amber-weak);border:1px solid rgba(180,83,9,.18);color:var(--amber);
+  }
+  .banner + .banner{margin-top:8px}
+  .banner.bad{background:var(--red-weak);border-color:rgba(240,68,82,.18);color:#c9263a}
+  .banner.ok{background:var(--green-weak);border-color:rgba(10,166,120,.18);color:#0b7a5b}
+  .banner b{font-weight:800}
+  .res-foot{margin:12px 0 0;font-size:10.5px;color:var(--sub2);line-height:1.6}
+
+  /* ── detail ── */
+  .rows{margin-top:2px}
+  .row{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed var(--line2);
+  }
+  .row:last-child{border-bottom:0}
+  .row .lb{font-size:12.5px;font-weight:700;color:#4e5968}
+  .row .fx{display:block;font-size:10.5px;font-weight:700;color:var(--sub2);margin-top:1px;line-height:1.4}
+  .row .am{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2)}
+  .row.minus .am{color:var(--sub)}
+  .row.sub{background:#f7f9fb;border-bottom:0;border-radius:10px;padding:9px 10px;margin:5px 0}
+  .row.sub .lb{color:var(--ink);font-weight:800}
+  .row.sub .am{color:var(--ink);font-size:14px}
+  .row.hl .am{color:var(--blue2)}
+  .row.hl.green .am{color:var(--green)}
+  .row.hl.red .am{color:var(--red)}
+
+  .cmp{margin-top:14px;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .cmp table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .cmp th,.cmp td{padding:9px 10px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--sub);font-weight:700}
+  .cmp thead th{background:#f7f9fb;color:#4e5968;font-size:11px;letter-spacing:-.02em}
+  .cmp thead th.hi{color:var(--blue2)}
+  .cmp tbody tr + tr td{border-top:1px solid var(--line2)}
+  .cmp tbody td{color:var(--ink2)}
+  .cmp tbody td.hi{background:#f8fbff;color:var(--ink);font-weight:800}
+  .cmp-note{margin:10px 0 0;font-size:10.5px;color:var(--sub2);line-height:1.6}
+
+  /* ── tips ── */
+  .tips{margin-top:14px}
+  .tips details{border-bottom:1px solid var(--line2)}
+  .tips details:last-of-type{border-bottom:0}
+  .tips summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:800;color:var(--ink2);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .tips summary::-webkit-details-marker{display:none}
+  .tips summary::after{content:"+";font-size:15px;font-weight:800;color:var(--sub2);flex:none}
+  .tips details[open] summary::after{content:"−"}
+  .tips p{margin:0 0 12px;font-size:12px;color:#4e5968;line-height:1.75}
+  .tips p b{font-weight:800;color:var(--ink)}
+  .tips p em{font-style:normal;font-weight:800;color:var(--blue2)}
+
+  /* ── buttons ── */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;
+    border-radius:13px;font-size:14px;font-weight:800;text-decoration:none;letter-spacing:-.02em;
+    border:0;cursor:pointer;transition:background .15s, transform .08s;
+  }
+  .btn + .btn{margin-top:8px}
+  .btn:active{transform:scale(.995)}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(49,130,246,.26)}
+  .btn.primary:hover{background:var(--blue2)}
+  .btn.ghost{background:#f2f4f6;color:var(--ink2)}
+  .btn.ghost:hover{background:#e9ecf0}
+  .btn .bi{font-size:16px;flex:none;line-height:1}
+  .btn .bt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left}
+  .btn .bt b{font-size:13.5px;font-weight:800}
+  .btn .bt small{font-size:10.5px;font-weight:700;opacity:.72;line-height:1.3}
+  .btn.primary .bt small{opacity:.85}
+
+  /* ── CTA ── */
+  .cta{
+    background:linear-gradient(150deg,#1b2230 0%,#242f42 100%);color:#fff;border-radius:var(--r);
+    padding:22px 19px 20px;box-shadow:0 12px 26px rgba(25,31,40,.18);border:0;margin-top:16px;
+  }
+  @media (min-width:1000px){ .cta{margin-top:18px} }
+  .cta-eyebrow{display:inline-block;font-size:10.5px;font-weight:800;color:#9dc0f6;background:rgba(49,130,246,.16);border:1px solid rgba(120,170,240,.28);padding:5px 9px;border-radius:999px}
+  .cta h3{font-size:16.5px;line-height:1.45;font-weight:800;margin:11px 0 16px;letter-spacing:-.03em}
+  .cta h3 em{font-style:normal;color:#8fbcff}
+  .cta .btn.primary{background:var(--blue);box-shadow:0 6px 16px rgba(49,130,246,.3)}
+  .cta .btn.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .cta .btn.ghost:hover{background:rgba(255,255,255,.15)}
+  .cta .link{
+    display:inline-block;margin-top:13px;color:#a9c4f0;font-size:12px;font-weight:700;
+    text-decoration:none;border-bottom:1px solid rgba(169,196,240,.35);padding-bottom:1px;
+  }
+  .cta .link:hover{color:#fff}
+  .cta-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .cta-foot{margin:12px 0 0;font-size:10.5px;color:#8d97a8;line-height:1.65}
+  @media (min-width:1000px){
+    .cta{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:8px 28px;align-items:center;padding:26px 28px}
+    .cta-eyebrow{grid-column:1;justify-self:start}
+    .cta h3{grid-column:1;margin:10px 0 4px;font-size:18.5px}
+    .cta-actions{grid-column:2;grid-row:1 / span 2}
+    .cta .btn + .btn{margin-top:8px}
+    .cta-links{grid-column:1 / -1;margin-top:6px}
+    .cta-foot{grid-column:1 / -1;margin-top:8px}
+  }
+
+  /* ── basis ── */
+  .basis{
+    margin-top:14px;background:#fff;border-radius:16px;padding:16px 16px 14px;
+    border:1px solid var(--line);font-size:11px;color:var(--sub);line-height:1.75;
+  }
+  @media (min-width:1000px){ .basis{margin-top:18px} }
+  .basis h2{font-size:12px;font-weight:800;color:#4e5968;margin-bottom:6px}
+  .basis h3{font-size:11.5px;font-weight:800;color:#4e5968;margin:10px 0 4px}
+  .basis p{margin:0 0 7px}
+  .basis b{color:#4e5968;font-weight:800}
+  .basis ul{margin:0 0 8px;padding-left:16px}
+  .basis li{margin-bottom:3px}
+  .sign{margin-top:8px;padding-top:10px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--sub2)}
+
+  /* ── toast ── */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:50;
+    background:rgba(25,31,40,.94);color:#fff;font-size:12.5px;font-weight:700;
+    padding:12px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.22);
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;max-width:calc(100vw - 40px);
+    text-align:center;line-height:1.45;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:480px){
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tiles .tile:last-child{grid-column:1 / -1}
+    .card{padding:18px 15px}
+    .cmp th,.cmp td{padding:8px 7px;font-size:11px}
+    .tabs button{font-size:11.5px;padding:10px 4px}
+    .tabs button .num{display:none}
+  }
+  @media (max-width:380px){
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge"><i></i>무료 · 설치 없이 바로</span>
+    <h1>전세·월세<br />전환율 계산기</h1>
+    <p class="lede">보증금을 월세로 바꾸자는데 이율이 적정한지, 갱신할 때 5%를 넘는지, 전세대출 이자와 월세 중 어느 쪽이 싼지 한 화면에서 확인합니다. 2026년 11월 26일 기준금리 <b>3.25%</b>가 반영된 법정 전환율 <b>연 5.25%</b> 기준입니다.</p>
+    <div class="hero-stats">
+      <span>법정 전환율 5.25%</span>
+      <span>갱신 5% 상한</span>
+      <span>전세대출 4.63%</span>
+      <span>월세 세액공제 반영</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="계산 종류">
+    <button type="button" role="tab" id="tab-convert" data-tab="convert" aria-selected="true" aria-controls="panel-convert"><span class="num">1</span>전환율 계산</button>
+    <button type="button" role="tab" id="tab-renew" data-tab="renew" aria-selected="false" aria-controls="panel-renew"><span class="num">2</span>갱신 5% 상한</button>
+    <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="panel-compare"><span class="num">3</span>전세 vs 월세</button>
+  </nav>
+
+  <!-- ══════════ 1. 전환율 ══════════ -->
+  <section class="panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+    <div class="app">
+
+      <div class="col">
+        <section class="card" aria-labelledby="h-cv1">
+          <div class="card-head">
+            <h2 id="h-cv1"><span class="step">1</span>지금 계약</h2>
+            <span class="head-note" id="cvRateNote">법정 5.25%</span>
+          </div>
+
+          <div class="field">
+            <label for="cvDeposit">보증금</label>
+            <div class="money">
+              <input class="ctl" id="cvDeposit" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 300,000,000" />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="cvDeposit" data-val="10000000">1,000만</button>
+              <button type="button" class="wchip" data-fill="cvDeposit" data-val="100000000">1억</button>
+              <button type="button" class="wchip" data-fill="cvDeposit" data-val="150000000">1억 5,000만</button>
+              <button type="button" class="wchip" data-fill="cvDeposit" data-val="200000000">2억</button>
+              <button type="button" class="wchip" data-fill="cvDeposit" data-val="300000000">3억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cvMonthly">월세 (없으면 0)</label>
+            <div class="money">
+              <input class="ctl" id="cvMonthly" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="전세면 비워 두세요" />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="cvMonthly" data-val="0">순수 전세</button>
+              <button type="button" class="wchip" data-fill="cvMonthly" data-val="300000">30만</button>
+              <button type="button" class="wchip" data-fill="cvMonthly" data-val="500000">50만</button>
+              <button type="button" class="wchip" data-fill="cvMonthly" data-val="700000">70만</button>
+              <button type="button" class="wchip" data-fill="cvMonthly" data-val="1000000">100만</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-cv2">
+          <div class="card-head">
+            <h2 id="h-cv2"><span class="step">2</span>어떻게 바꾸나요</h2>
+            <span class="head-note">방향 선택</span>
+          </div>
+
+          <div class="seg" id="cvDir" role="group" aria-label="전환 방향">
+            <button type="button" data-dir="toMonthly" aria-pressed="true">보증금 → 월세</button>
+            <button type="button" data-dir="toDeposit" aria-pressed="false">월세 → 보증금</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="cvAmount" id="cvAmountLabel">월세로 돌릴 보증금</label>
+            <div class="money">
+              <input class="ctl" id="cvAmount" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 100,000,000" />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" id="cvAmtChipsA">
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="10000000">1,000만</button>
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="50000000">5,000만</button>
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="100000000">1억</button>
+            </div>
+            <div class="chips" id="cvAmtChipsB" style="display:none">
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="100000">10만</button>
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="300000">30만</button>
+              <button type="button" class="wchip" data-fill="cvAmount" data-val="500000">50만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cvRate">적용 전환율 (연 %)</label>
+            <div class="money">
+              <input class="ctl" id="cvRate" type="text" inputmode="decimal" autocomplete="off" value="5.25" />
+              <span class="unit">%</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="cvRate" data-val="5.25">법정 상한 5.25%</button>
+              <button type="button" class="wchip" data-fill="cvRate" data-val="5.4">부산 아파트 5.4%</button>
+              <button type="button" class="wchip" data-fill="cvRate" data-val="6.3">부산 주택 6.3%</button>
+            </div>
+            <p class="note">상한 판정은 언제나 <b>법정 5.25%</b> 기준입니다. 위 값은 협상 기준선(시장 전환율)을 넣어 비교할 때 씁니다.</p>
+          </div>
+
+          <div class="field" id="cvAskWrap">
+            <label for="cvAsk">집주인이 제시한 월세 (총 월세)</label>
+            <div class="money">
+              <input class="ctl" id="cvAsk" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="모르면 비워 두세요" />
+              <span class="unit">원</span>
+            </div>
+            <p class="note">제시 금액을 넣으면 <b>법정 상한을 넘는지</b>와 초과액을 계산합니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card card-result" aria-labelledby="h-cvres">
+          <div class="res-top">
+            <h2 id="h-cvres">전환 결과</h2>
+            <span class="res-tag">기준금리 3.25% · 2026.11.26</span>
+          </div>
+          <p class="res-amount" id="cvBig">—</p>
+          <p class="res-sub" id="cvSub">보증금을 넣으면 법정 상한 월세가 나옵니다.</p>
+
+          <div class="tiles">
+            <div class="tile"><span id="cvTileLabelAmt">전환하는 보증금</span><b id="cvTileAmt">—</b></div>
+            <div class="tile"><span id="cvTileLabelInc">월세 증가(최대)</span><b class="blue" id="cvTileInc">—</b></div>
+            <div class="tile"><span id="cvTileLabelEff">실효 전환율</span><b id="cvTileEff">—</b></div>
+          </div>
+
+          <div id="cvBanners"></div>
+
+          <button class="btn ghost" id="copyCv" type="button" style="margin-top:13px">
+            <span class="bi" aria-hidden="true">📋</span>
+            <span class="bt"><b>계산 결과 복사</b><small>메모·카톡에 붙여넣기</small></span>
+          </button>
+          <p class="res-foot">입력한 값은 어디에도 저장·전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-cvdetail">
+          <div class="card-head">
+            <h2 id="h-cvdetail">계산 내역</h2>
+            <span class="head-note" id="cvModeNote">보증금 → 월세</span>
+          </div>
+          <div class="rows" id="cvRows"></div>
+          <div class="cmp" id="cvCmp" hidden></div>
+          <p class="cmp-note" id="cvCmpNote"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 갱신 5% ══════════ -->
+  <section class="panel" id="panel-renew" role="tabpanel" aria-labelledby="tab-renew" hidden>
+    <div class="app">
+
+      <div class="col">
+        <section class="card" aria-labelledby="h-rn1">
+          <div class="card-head">
+            <h2 id="h-rn1"><span class="step">1</span>현재 계약</h2>
+            <span class="head-note">갱신요구권 기준</span>
+          </div>
+
+          <div class="field">
+            <label for="rnDeposit">보증금</label>
+            <div class="money">
+              <input class="ctl" id="rnDeposit" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 200,000,000" />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="rnDeposit" data-val="100000000">1억</button>
+              <button type="button" class="wchip" data-fill="rnDeposit" data-val="200000000">2억</button>
+              <button type="button" class="wchip" data-fill="rnDeposit" data-val="300000000">3억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rnMonthly">월세 (전세면 0)</label>
+            <div class="money">
+              <input class="ctl" id="rnMonthly" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="전세면 비워 두세요" />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="rnMonthly" data-val="0">순수 전세</button>
+              <button type="button" class="wchip" data-fill="rnMonthly" data-val="500000">50만</button>
+              <button type="button" class="wchip" data-fill="rnMonthly" data-val="800000">80만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rnRate">환산에 쓸 전환율 (연 %)</label>
+            <div class="money">
+              <input class="ctl" id="rnRate" type="text" inputmode="decimal" autocomplete="off" value="5.25" />
+              <span class="unit">%</span>
+            </div>
+            <p class="note">보증금과 월세가 섞인 계약은 월세를 보증금으로 환산해 합친 금액에 5%를 적용합니다. 환산에는 <b>법정 전환율 5.25%</b>를 씁니다.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="rnContract">계약일 (또는 마지막 증액일)</label>
+              <input class="ctl" id="rnContract" type="date" />
+            </div>
+            <div class="field">
+              <label for="rnExpire">계약 만료일</label>
+              <input class="ctl" id="rnExpire" type="date" />
+            </div>
+          </div>
+          <p class="note">날짜를 넣으면 <b>다음 증액 가능일</b>과 <b>갱신요구권 행사 기간</b>(만료 6개월 전 ~ 2개월 전)을 알려 드립니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-rn2">
+          <div class="card-head">
+            <h2 id="h-rn2"><span class="step">2</span>집주인이 제시한 조건</h2>
+            <span class="head-note">선택</span>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="rnNewDeposit">갱신 후 보증금</label>
+              <div class="money">
+                <input class="ctl" id="rnNewDeposit" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="모르면 비워 두세요" />
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rnNewMonthly">갱신 후 월세</label>
+              <div class="money">
+                <input class="ctl" id="rnNewMonthly" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="없으면 0" />
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="note">5% 상한은 <b>시세가 아니라 지금 계약서의 금액</b>에 겁니다. 갱신요구권을 쓴 갱신·계약 중 증액에만 적용되고, 합의로 새로 쓰는 재계약에는 상한이 없습니다.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card card-result" aria-labelledby="h-rnres">
+          <div class="res-top">
+            <h2 id="h-rnres">올릴 수 있는 한도</h2>
+            <span class="res-tag">주임법 §7② · 20분의 1</span>
+          </div>
+          <p class="res-amount blue" id="rnBig">—</p>
+          <p class="res-sub" id="rnSub">보증금을 넣으면 5% 한도가 나옵니다.</p>
+
+          <div class="tiles">
+            <div class="tile"><span>환산보증금</span><b id="rnTileHwan">—</b></div>
+            <div class="tile"><span>증액 한도(5%)</span><b class="blue" id="rnTileLimit">—</b></div>
+            <div class="tile"><span>제시안 판정</span><b id="rnTileJudge">—</b></div>
+          </div>
+
+          <div id="rnBanners"></div>
+
+          <button class="btn ghost" id="copyRn" type="button" style="margin-top:13px">
+            <span class="bi" aria-hidden="true">📋</span>
+            <span class="bt"><b>계산 결과 복사</b><small>메모·카톡에 붙여넣기</small></span>
+          </button>
+        </section>
+
+        <section class="card" aria-labelledby="h-rndetail">
+          <div class="card-head">
+            <h2 id="h-rndetail">어디까지 올릴 수 있나</h2>
+            <span class="head-note">월세만/보증금만</span>
+          </div>
+          <div class="cmp" id="rnCmp"></div>
+          <p class="cmp-note" id="rnCmpNote"></p>
+          <div class="rows" id="rnRows" style="margin-top:12px"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 전세 vs 월세 ══════════ -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="app">
+
+      <div class="col">
+        <section class="card" aria-labelledby="h-cp1">
+          <div class="card-head">
+            <h2 id="h-cp1"><span class="step">A</span>전세로 살면</h2>
+            <span class="head-note">대출 + 자기자금</span>
+          </div>
+
+          <div class="field">
+            <label for="cpDepositA">전세 보증금</label>
+            <div class="money">
+              <input class="ctl" id="cpDepositA" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 300,000,000" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cpLoanA">전세대출 금액</label>
+            <div class="money">
+              <input class="ctl" id="cpLoanA" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="대출 없으면 0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cpLoanRate">전세대출 금리 (연 %)</label>
+            <div class="money">
+              <input class="ctl" id="cpLoanRate" type="text" inputmode="decimal" autocomplete="off" value="4.63" />
+              <span class="unit">%</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="cpLoanRate" data-val="4.63">은행 평균 4.63%</button>
+              <button type="button" class="wchip" data-fill="cpLoanRate" data-val="2.5">청년 버팀목 2.5%</button>
+              <button type="button" class="wchip" data-fill="cpLoanRate" data-val="3.3">일반 버팀목 3.3%</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-cp2">
+          <div class="card-head">
+            <h2 id="h-cp2"><span class="step">B</span>월세로 살면</h2>
+            <span class="head-note">세액공제 포함</span>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="cpDepositB">보증금</label>
+              <div class="money">
+                <input class="ctl" id="cpDepositB" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 50,000,000" />
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cpMonthlyB">월세</label>
+              <div class="money">
+                <input class="ctl" id="cpMonthlyB" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 700,000" />
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="note">보증금이 줄면 그만큼 목돈이 남습니다. 남은 돈은 <b>예금 이자(세후)</b>로 계산해 기회비용에 넣습니다.</p>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="cpOpp">남는 돈의 예금 금리 (연 %, 세전)</label>
+            <div class="money">
+              <input class="ctl" id="cpOpp" type="text" inputmode="decimal" autocomplete="off" value="3.5" />
+              <span class="unit">%</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="wchip" data-fill="cpOpp" data-val="3.98">1년 예금 3.98%</button>
+              <button type="button" class="wchip" data-fill="cpOpp" data-val="3.5">파킹 3.5%</button>
+              <button type="button" class="wchip" data-fill="cpOpp" data-val="3.0">보통 3.0%</button>
+            </div>
+            <p class="note">이자소득세 15.4%를 뺀 <b>세후</b>로 반영합니다.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="flabel">월세 세액공제</p>
+          <div class="field">
+            <label for="cpGross">총급여 (1년)</label>
+            <div class="money">
+              <input class="ctl" id="cpGross" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="예: 36,000,000" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cpYear">공제 기준</label>
+            <select class="ctl" id="cpYear">
+              <option value="2026">2026년에 낸 월세 (한도 1,000만 원)</option>
+              <option value="2027">2027년에 낼 월세 (한도 1,400만 원)</option>
+            </select>
+          </div>
+          <label class="sw" style="margin-top:10px"><input type="checkbox" id="cpYouth" data-chk="youth" checked /><span>만 15~34세 청년이다<small>2027년 낼 월세부터는 총급여와 상관없이 17%</small></span></label>
+          <label class="sw"><input type="checkbox" id="cpNohome" data-chk="nohome" checked /><span>무주택 세대주(또는 요건 갖춘 세대원)다<small>12월 31일 기준 · 배우자·같은 세대 포함</small></span></label>
+          <label class="sw"><input type="checkbox" id="cpMove" data-chk="move" checked /><span>계약서 주소로 전입신고했다<small>주민등록 주소와 계약서 주소가 같아야 공제됩니다</small></span></label>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card card-result" aria-labelledby="h-cpres">
+          <div class="res-top">
+            <h2 id="h-cpres">1년 총주거비 비교</h2>
+            <span class="res-tag" id="cpResTag">보증금 기회비용 포함</span>
+          </div>
+          <p class="res-amount" id="cpBig">—</p>
+          <p class="res-sub" id="cpSub">두 조건을 넣으면 어느 쪽이 얼마나 싼지 나옵니다.</p>
+
+          <div class="tiles">
+            <div class="tile"><span>전세 연 비용</span><b id="cpTileA">—</b></div>
+            <div class="tile"><span>월세 연 비용</span><b id="cpTileB">—</b></div>
+            <div class="tile"><span>월세 세액공제</span><b class="green" id="cpTileCredit">—</b></div>
+          </div>
+
+          <div id="cpBanners"></div>
+
+          <button class="btn ghost" id="copyCpm" type="button" style="margin-top:13px">
+            <span class="bi" aria-hidden="true">📋</span>
+            <span class="bt"><b>계산 결과 복사</b><small>메모·카톡에 붙여넣기</small></span>
+          </button>
+          <p class="res-foot">월세 세액공제는 내야 할 세금이 있을 때만 실제로 돌려받습니다. 정확한 환급액은 3호기 계산기로 확인하세요.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-cpdetail">
+          <div class="card-head">
+            <h2 id="h-cpdetail">비용을 뜯어보면</h2>
+            <span class="head-note">연간 기준</span>
+          </div>
+          <div class="rows" id="cpRows"></div>
+          <div class="cmp" id="cpCmp" hidden></div>
+          <p class="cmp-note" id="cpCmpNote"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- tips -->
+  <section class="card tips" aria-labelledby="h-tips">
+    <div class="card-head">
+      <h2 id="h-tips">알아두면 돈이 되는 것</h2>
+      <span class="head-note">눌러서 펼치기</span>
+    </div>
+    <details open>
+      <summary>법정 상한 5.25%는 새 계약에는 안 걸립니다</summary>
+      <p>보증금을 월세로 바꿀 때의 상한(주택임대차보호법 §7의2)은 <b>이미 맺은 계약의 조건을 바꾸거나 갱신할 때</b> 적용됩니다. 새 집·새 세입자와 맺는 신규 계약은 당사자가 자유롭게 정하고, 시장 전환율이 협상 기준이 됩니다. 집주인이 “법이 정한 이율”이라며 신규 계약에 5.25%를 들이대면 그건 상한이 아니라 협상 출발점일 뿐입니다.</p>
+    </details>
+    <details>
+      <summary>갱신요구권을 쓰면 집주인이 일방적으로 월세로 못 바꿉니다</summary>
+      <p>갱신되는 임대차는 <b>전 계약과 같은 조건</b>으로 다시 맺은 것으로 봅니다(§6조의3③). 전세를 반전세로 바꾸려면 세입자인 내가 동의해야 하고, 동의할 때 적용되는 이율이 법정 전환율입니다. 마음에 안 들면 갱신요구권을 행사해 같은 조건으로 2년 더 사는 쪽을 선택할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>월세를 보증금으로 바꾸는 방향은 상한이 없습니다</summary>
+      <p>§7조의2는 <b>보증금 → 월세</b> 한 방향만 규율합니다. 반대로 월세를 줄이고 보증금을 올리는 건 법정 상한이 없어 협상으로 정합니다. 집주인이 시장 전환율(요즘 5~6%대)을 요구하는 경우가 많으니, 이 계산기 1번 탭에서 방향을 바꿔 필요한 보증금을 먼저 확인해 두세요.</p>
+    </details>
+    <details>
+      <summary>5% 상한, 보증금과 월세를 같이 올릴 때 계산법</summary>
+      <p>법문은 “약정한 차임이나 보증금의 20분의 1”이라고만 정하고, 둘을 함께 올릴 때의 식은 따로 없습니다. 실무에서는 월세를 법정 전환율로 보증금으로 환산해 합친 <b>환산보증금</b>의 5%를 한도로 봅니다. 이 계산기가 쓰는 방식입니다. 다만 한 항목만 5%를 크게 넘기면(예: 월세만 13% 인상) 환산 기준으로는 5% 안이어도 다툼 여지가 있어, 가장 안전한 건 보증금·월세를 각각 5% 이내로 올리는 것입니다.</p>
+    </details>
+    <details>
+      <summary>상한을 넘겨 냈으면 돌려받을 수 있습니다</summary>
+      <p>5%를 넘는 증액이나 법정 전환율을 넘는 월세를 냈다면, 초과분의 <b>반환을 청구</b>할 수 있습니다(§10조의2). 집주인과 이야기가 안 되면 주택임대차분쟁조정위원회(한국부동산원·LH 운영)에 조정을 신청할 수 있고, 소송보다 빠르고 비용이 적습니다.</p>
+    </details>
+    <details>
+      <summary>지금은 전세대출이 전환율보다 쌉니다</summary>
+      <p>2026년 10월 신규 전세자금대출 평균 금리는 <b>연 4.63%</b>, 법정 전환율은 <b>연 5.25%</b>입니다. 같은 1억 원이면 대출 이자 463만 원 vs 월세 525만 원으로 <b>연 62만 원</b> 차이입니다. 청년 버팀목(2.2~3.3%, 지방 주택은 0.2%p 인하)을 쓸 수 있다면 차이는 더 벌어집니다. 대출 한도·보증금 반환 리스크·월세 세액공제까지 함께 따져야 합니다.</p>
+    </details>
+    <details>
+      <summary>월세 세액공제, 2027년부터 커집니다</summary>
+      <p>2026년 12월 2일 국회를 통과한 개정안대로면 <b>2027년 1월 1일 이후 낸 월세</b>부터 공제 한도가 연 1,000만 → <b>1,400만 원</b>으로 오르고, 만 15~34세 청년은 총급여와 상관없이 17%를 받습니다(~2029년). 3번 탭에서 기준을 2027년으로 바꾸면 반영됩니다. 정확한 환급액은 3호기 <em>월세·연말정산 환급 계산기</em>로 확인하세요.</p>
+    </details>
+    <details>
+      <summary>기준금리가 바뀌면 상한도 바뀝니다</summary>
+      <p>법정 전환율은 <b>한국은행 기준금리 + 2%</b>와 <b>연 10%</b> 중 낮은 쪽입니다(시행령 §9). 기준금리가 8%를 넘지 않는 한 실제 상한은 ‘기준금리 + 2%’입니다. 2026년 11월 26일 기준금리가 3.25%로 오르면서 상한은 5.0% → <b>5.25%</b>가 됐습니다. 전환에 합의한 날의 기준금리가 적용되니, 계약서에 날짜를 남겨 두세요.</p>
+    </details>
+    <details>
+      <summary>상가·오피스텔은 비율이 다릅니다</summary>
+      <p>상가는 상가건물임대차보호법 §12에 따라 <b>연 12%</b>와 <b>기준금리 × 4.5</b> 중 낮은 쪽(현재 12%)을 쓰고, 환산보증금이 일정 기준(부산 6억 9,000만 원)을 넘으면 5% 상한 자체가 적용되지 않습니다. 주거용 오피스텔은 주택임대차보호법이 적용될 수 있으니 계약 전에 확인하세요.</p>
+    </details>
+    <details>
+      <summary>보증금을 돌려받지 못할 위험도 비용입니다</summary>
+      <p>전세는 이자만 보면 유리해도, 집주인이 보증금을 못 돌려주면 목돈이 묶입니다. 계약 전 <b>등기부등본</b>(근저당·압류) 확인, <b>전입신고 + 확정일자</b>, 그리고 <b>전세보증금 반환보증</b>(HUG·HF, 보증료 연 0.1~0.2%대) 가입 여부를 함께 보세요. 이 계산기의 비용에는 보증료가 들어 있지 않습니다.</p>
+    </details>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="h-cta">
+    <span class="cta-eyebrow">치킨무야 무료 도구</span>
+    <h3 id="h-cta">월급·근무표·연말정산도 <em>같이 쓰면 편한 도구</em>가 있어요</h3>
+    <div class="cta-actions">
+      <a class="btn primary" href="https://chickenmuya.github.io/shift-pay-calculator/" target="_blank" rel="noopener noreferrer">1호 · 10초 수당 계산기</a>
+      <a class="btn ghost" href="https://chickenmuya.github.io/shift-calendar-generator/" target="_blank" rel="noopener noreferrer">2호 · 교대근무 캘린더</a>
+      <a class="btn ghost" href="https://chickenmuya.github.io/rent-tax-refund-calculator/" target="_blank" rel="noopener noreferrer">3호 · 월세 연말정산 환급</a>
+    </div>
+    <div class="cta-links">
+      <a class="link" href="https://kmong.com/@%EC%B9%98%ED%82%A8%EB%AC%B4%EC%95%BC" target="_blank" rel="noopener noreferrer">크몽에서 급여·근무표 시트 보기 →</a>
+      <a class="link" href="https://ctee.kr/place/chickenmu" target="_blank" rel="noopener noreferrer">크티에서 시트 받기 →</a>
+    </div>
+    <p class="cta-foot">이 계산기는 계속 무료예요. 광고나 회원가입 없이 브라우저에서만 계산합니다.</p>
+  </section>
+
+  <!-- 근거 -->
+  <section class="basis">
+    <h2>이렇게 계산해요 · 근거</h2>
+    <p><b>법정 전월세전환율</b> 주택임대차보호법 §7조의2 · 같은 법 시행령 §9 — 보증금을 월세로 전환할 때 <b>① 연 10%</b>(시행령 §9①)와 <b>② 한국은행 기준금리 + 연 2%</b>(시행령 §9②) 중 <b>낮은 비율</b>을 넘을 수 없습니다. 2026년 11월 26일 기준금리 <b>3.25%</b>이므로 법정 상한은 <b>연 5.25%</b>입니다. 월세 = 전환보증금 × 전환율 ÷ 12.</p>
+    <p><b>갱신·증액 5% 상한</b> §7조①·②(증액청구는 약정 금액의 20분의 1, 1년 이내 재청구 금지) · 시행령 §8 · §6조의3③(갱신요구로 갱신되는 계약도 §7 범위에서 증감). 보증금과 월세가 섞이면 <b>환산보증금 = 보증금 + 월세 × 12 ÷ 전환율</b>로 합쳐 5%를 적용합니다(법문에 식이 없어 실무·해설 방식).</p>
+    <p><b>월세 세액공제</b> 조세특례제한법 §95조의2 — 2026년 귀속: 총급여 5,500만 원 이하 17%, 5,500만 원 초과~8,000만 원 이하 15%, 공제대상 월세 연 1,000만 원 한도, 무주택·전입신고·85㎡ 이하(또는 기준시가 4억 원 이하) 요건. 2027년 1월 1일 이후 낸 월세부터 한도 1,400만 원, 청년(만 15~34세) 17%(2026.12.2 국회 통과).</p>
+    <ul>
+      <li>기준값: 기준금리 3.25%(한국은행, 2026.11.26 인상) · 전세자금대출 평균 4.63%(한국은행 금융기관 가중평균, 2026년 10월 신규취급) · 1년 정기예금 3.98%(조건 없는 상품 최고, 2026.12.3) · 부산 아파트 전월세전환율 5.4%(한국부동산원, 2026년 9월)</li>
+      <li>이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 반영해 예금 이자를 세후로 계산합니다. 전세대출은 이자만 계산하며 보증료·인지세·중도상환수수료는 넣지 않았습니다.</li>
+      <li>월세 세액공제는 <b>내야 할 세금이 충분할 때</b> 전액 효과가 있습니다. 지방소득세 10%를 포함해 1.1배로 계산했습니다.</li>
+      <li>결과는 참고용 간이 계산입니다. 실제 분쟁·계약 판단은 주택임대차분쟁조정위원회, 대한법률구조공단, 또는 변호사 상담으로 확인하세요.</li>
+    </ul>
+    <div class="sign"><span>만든 사람 · 치킨무야</span><span>설치 없이 무료로 씁니다</span></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 계산합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────── 기준값 (2026-12-15 확인) ─────────── */
+  var BASE_RATE = 0.0325;              // 한국은행 기준금리 (2026.11.26 인상)
+  var BASE_DATE = '2026.11.26';
+  var ADD_RATE = 0.02;                 // 시행령 §9②
+  var HARD_CAP = 0.10;                 // 시행령 §9①
+  var LEGAL = Math.min(BASE_RATE + ADD_RATE, HARD_CAP);   // 0.0525
+  var RENEW_CAP = 0.05;                // §7② 20분의 1
+  var INT_TAX = 0.154;                 // 이자소득세 15.4%
+  var LOCAL = 0.1;                     // 지방소득세 10%
+  var MARKET = { busanApt: 0.054, busanAll: 0.063, seoulApt: 0.048 };
+  var JEONSE_LOAN = 0.0463;            // 2026.10 신규취급 가중평균
+  var DEPOSIT_RATE = 0.0398;           // 1년 정기예금 조건없음 최고
+  var RENT_CAP = { 2026: 10000000, 2027: 14000000 };
+
+  /* ─────────── 유틸 ─────────── */
+  function $(id){ return document.getElementById(id); }
+  function parseNum(v){ return Math.max(0, parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10) || 0); }
+  function parseRate(v){
+    var t = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
+    var n = parseFloat(t);
+    if (isNaN(n) || n < 0) return 0;
+    return n / 100;
+  }
+  function fmt(n){ return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function wonShort(n){
+    n = Math.round(n || 0);
+    var sign = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    if (n === 0) return '0원';
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var rest = n % 10000;
+    var s = '';
+    if (eok) s += eok + '억 ';
+    if (man) s += fmt(man) + '만 ';
+    if (rest) s += fmt(rest) + '원';
+    else s += '원';
+    return sign + s.replace(/\s+원$/, '원').trim();
+  }
+  function pct(r, digits){
+    var d = (digits === undefined) ? 2 : digits;
+    var v = (r || 0) * 100;
+    var s = v.toFixed(d);
+    if (s.indexOf('.') !== -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s + '%';
+  }
+  function clamp(n, min, max){ return n < min ? min : (n > max ? max : n); }
+  function band(n){
+    if (n <= 0) return '0';
+    if (n < 10000000) return '~1천만';
+    if (n < 50000000) return '~5천만';
+    if (n < 100000000) return '~1억';
+    if (n < 200000000) return '~2억';
+    if (n < 300000000) return '~3억';
+    return '3억+';
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  /* ─────────── 1. 전환 calculation ─────────── */
+  function convertCalc(i){
+    var out = {
+      dir: i.dir, deposit: i.deposit, monthly: i.monthly, rate: i.rate,
+      legalRate: LEGAL, hasInput: i.deposit > 0, valid: false,
+      amount: 0, newDeposit: 0, newMonthly: 0,
+      maxInc: 0, maxMonthly: 0, rateMonthly: 0,
+      ask: 0, effRate: 0, overMonthly: 0, overYear: 0,
+      hwanBefore: 0, hwanAfter: 0, marketMonthly: 0
+    };
+    if (i.deposit <= 0) return out;
+
+    if (i.dir === 'toMonthly') {
+      var amt = clamp(i.amount, 0, i.deposit);
+      out.amount = amt;
+      out.valid = amt > 0;
+      out.newDeposit = i.deposit - amt;
+      out.maxInc = amt * LEGAL / 12;
+      out.maxMonthly = i.monthly + out.maxInc;
+      out.rateMonthly = i.monthly + (amt * i.rate / 12);
+      out.marketMonthly = i.monthly + (amt * MARKET.busanApt / 12);
+      out.hwanBefore = i.deposit + i.monthly * 12 / LEGAL;
+      out.hwanAfter = out.newDeposit + out.maxMonthly * 12 / LEGAL;
+      if (i.ask > 0 && amt > 0) {
+        out.ask = i.ask;
+        out.effRate = (i.ask - i.monthly) * 12 / amt;
+        out.overMonthly = i.ask - out.maxMonthly;
+        out.overYear = out.overMonthly * 12;
+      }
+      return out;
+    }
+
+    /* 월세 → 보증금 */
+    var reduce = clamp(i.amount, 0, i.monthly);
+    out.amount = reduce;
+    out.valid = reduce > 0;
+    out.newMonthly = i.monthly - reduce;
+    out.needDeposit = reduce * 12 / (i.rate > 0 ? i.rate : LEGAL);
+    out.newDeposit = i.deposit + out.needDeposit;
+    out.legalNeedDeposit = reduce * 12 / LEGAL;
+    out.hwanBefore = i.deposit + i.monthly * 12 / LEGAL;
+    out.hwanAfter = out.newDeposit + out.newMonthly * 12 / LEGAL;
+    return out;
+  }
+
+  /* ─────────── 2. 갱신 5% ─────────── */
+  function renewCalc(i){
+    var out = {
+      deposit: i.deposit, monthly: i.monthly, rate: i.rate > 0 ? i.rate : LEGAL,
+      hasInput: i.deposit > 0, hwan: 0, limit: 0,
+      maxDeposit: 0, maxMonthly: 0, halfDeposit: 0, halfMonthly: 0,
+      eachDeposit: 0, eachMonthly: 0, monthlyOnlyRate: 0,
+      hasAsk: false, askDeposit: 0, askMonthly: 0, askHwan: 0,
+      askHwanRate: 0, askDepositRate: 0, askMonthlyRate: 0, verdict: ''
+    };
+    if (i.deposit <= 0 && i.monthly <= 0) return out;
+    var rate = out.rate;
+    out.hwan = i.deposit + i.monthly * 12 / rate;
+    out.limit = out.hwan * RENEW_CAP;
+    out.maxDeposit = i.deposit + out.limit;
+    out.maxMonthly = i.monthly + out.limit * rate / 12;
+    out.halfDeposit = i.deposit + out.limit / 2;
+    out.halfMonthly = i.monthly + (out.limit / 2) * rate / 12;
+    out.eachDeposit = i.deposit * 1.05;
+    out.eachMonthly = i.monthly * 1.05;
+    out.monthlyOnlyRate = i.monthly > 0 ? (out.maxMonthly - i.monthly) / i.monthly : 0;
+
+    var askD = (i.askDeposit === null || i.askDeposit === undefined) ? null : i.askDeposit;
+    var askM = (i.askMonthly === null || i.askMonthly === undefined) ? null : i.askMonthly;
+    if (askD !== null || askM !== null) {
+      out.hasAsk = true;
+      out.askDeposit = (askD !== null) ? askD : i.deposit;
+      out.askMonthly = (askM !== null) ? askM : i.monthly;
+      out.askHwan = out.askDeposit + out.askMonthly * 12 / rate;
+      out.askHwanRate = (out.askHwan - out.hwan) / out.hwan;
+      out.askDepositRate = i.deposit > 0 ? (out.askDeposit - i.deposit) / i.deposit : 0;
+      out.askMonthlyRate = i.monthly > 0 ? (out.askMonthly - i.monthly) / i.monthly : 0;
+      var overHwan = out.askHwanRate > RENEW_CAP + 1e-9;
+      var overItem = out.askDepositRate > RENEW_CAP + 1e-9 || out.askMonthlyRate > RENEW_CAP + 1e-9;
+      if (overHwan) out.verdict = 'over';
+      else if (overItem) out.verdict = 'warn';
+      else out.verdict = 'ok';
+    }
+    return out;
+  }
+
+  /* ─────────── 3. 전세 vs 월세 ─────────── */
+  function rentCredit(i){
+    var g = i.gross;
+    var monthly = (i.monthlyB || i.monthly || 0);
+    var out = { eligible: false, rate: 0, cap: RENT_CAP[i.year] || RENT_CAP[2026], base: 0, credit: 0, cash: 0, reason: '' };
+    if (g <= 0) { out.reason = 'gross'; return out; }
+    if (!i.nohome) { out.reason = 'nohome'; return out; }
+    if (!i.move) { out.reason = 'move'; return out; }
+    if (g > 80000000) { out.reason = 'limit'; return out; }
+    var rate;
+    if (g <= 55000000) rate = 0.17;
+    else rate = 0.15;
+    if (String(i.year) === '2027' && i.youth) rate = 0.17;
+    out.rate = rate;
+    out.base = Math.min(monthly * 12, out.cap);
+    out.credit = out.base * rate;
+    out.cash = out.credit * (1 + LOCAL);
+    out.eligible = out.credit > 0;
+    return out;
+  }
+
+  function compareCalc(i){
+    var out = { hasInput: i.depositA > 0 && i.depositB > 0 && i.monthlyB > 0, credit: rentCredit(i) };
+    var ownA = Math.max(0, i.depositA - i.loanA);
+    var loanA = Math.min(i.loanA, i.depositA);
+    out.depositA = i.depositA; out.loanA = loanA; out.ownA = ownA;
+    out.oppNet = i.opp * (1 - INT_TAX);
+    out.interestA = loanA * i.loanRate;
+    out.oppA = ownA * out.oppNet;
+    out.costA = out.interestA + out.oppA;
+    out.ownB = i.depositB;
+    out.rentYear = i.monthlyB * 12;
+    out.oppB = i.depositB * out.oppNet;
+    out.creditCash = out.credit.eligible ? out.credit.cash : 0;
+    out.costB = out.oppB + out.rentYear - out.creditCash;
+    out.diff = out.costB - out.costA;              // 양수면 전세가 유리
+    out.diff2 = out.diff * 2;
+    out.diffMonth = out.diff / 12;
+    out.cheaper = out.diff > 0 ? 'jeonse' : (out.diff < 0 ? 'wolse' : 'same');
+    /* 전환 관점 */
+    out.gapDeposit = Math.max(0, i.depositA - i.depositB);
+    out.impliedRate = out.gapDeposit > 0 ? (out.rentYear / out.gapDeposit) : 0;
+    out.legalMonthly = out.gapDeposit * LEGAL / 12;
+    out.marketMonthly = out.gapDeposit * MARKET.busanApt / 12;
+    out.rentVsLegal = out.legalMonthly > 0 ? i.monthlyB / out.legalMonthly : 0;
+    return out;
+  }
+
+  /* ─────────── 상태 ─────────── */
+  var state = { dir: 'toMonthly', tab: 'convert', amount: {} };
+  var LAST = { cv: null, rn: null, cp: null };
+
+  /* ─────────── 렌더: 1. 전환 ─────────── */
+  function readConvert(){
+    return {
+      dir: state.dir,
+      deposit: parseNum($('cvDeposit').value),
+      monthly: parseNum($('cvMonthly').value),
+      amount: parseNum($('cvAmount').value),
+      rate: parseRate($('cvRate').value),
+      ask: parseNum($('cvAsk').value)
+    };
+  }
+
+  function rowHTML(label, formula, amount, cls){
+    var c = 'row' + (cls ? ' ' + cls : '');
+    var fx = formula ? '<span class="fx">' + formula + '</span>' : '';
+    return '<div class="' + c + '"><div><span class="lb">' + label + '</span>' + fx + '</div>'
+      + '<span class="am">' + amount + '</span></div>';
+  }
+
+  function renderConvert(){
+    var i = readConvert();
+    var r = convertCalc(i);
+    LAST.cv = { i: i, r: r };
+
+    $('cvRateNote').textContent = '법정 ' + pct(LEGAL);
+    $('cvModeNote').textContent = (i.dir === 'toMonthly') ? '보증금 → 월세' : '월세 → 보증금';
+    $('cvAmountLabel').textContent = (i.dir === 'toMonthly') ? '월세로 돌릴 보증금' : '줄일 월세 (한 달)';
+    $('cvAskWrap').style.display = (i.dir === 'toMonthly') ? '' : 'none';
+    var rev = (i.dir !== 'toMonthly');
+    $('cvAmtChipsA').style.display = rev ? 'none' : 'flex';
+    $('cvAmtChipsB').style.display = rev ? 'flex' : 'none';
+    $('cvAmount').placeholder = rev ? '예: 300,000' : '예: 100,000,000';
+    $('cvTileLabelAmt').textContent = rev ? '줄이는 월세' : '전환하는 보증금';
+    $('cvTileLabelInc').textContent = rev ? '바꾼 뒤 월세' : '월세 증가(최대)';
+    $('cvTileLabelEff').textContent = rev ? '적용 전환율' : '실효 전환율';
+
+    var big = $('cvBig'), sub = $('cvSub');
+    if (!r.hasInput) {
+      big.textContent = '—'; big.className = 'res-amount';
+      sub.textContent = '보증금을 넣으면 법정 상한 월세가 나옵니다.';
+      $('cvTileAmt').textContent = '—';
+      $('cvTileInc').textContent = '—';
+      $('cvTileEff').textContent = '—';
+      $('cvBanners').innerHTML = '';
+      $('cvRows').innerHTML = '<p class="note" style="margin:0">보증금과 전환할 금액을 넣으면 계산 내역이 나옵니다.</p>';
+      $('cvCmp').hidden = true;
+      $('cvCmpNote').textContent = '';
+      return;
+    }
+
+    if (i.dir === 'toMonthly') {
+      big.className = 'res-amount';
+      if (!r.valid) {
+        if (r.deposit > 0) {
+          big.textContent = won(Math.round(100000000 * LEGAL / 12));
+          sub.textContent = '보증금 1억 원을 월세로 돌릴 때의 법정 상한입니다. 전환할 금액을 넣으면 내 조건으로 계산합니다.';
+        } else {
+          big.textContent = '—';
+          sub.textContent = '보증금을 넣으면 법정 상한 월세가 나옵니다.';
+        }
+      } else {
+        big.textContent = won(r.maxMonthly);
+        sub.textContent = '법정 상한 ' + pct(LEGAL) + ' 기준 · 보증금 ' + wonShort(r.newDeposit)
+          + ' + 월세 ' + wonShort(r.maxMonthly) + '까지';
+      }
+      $('cvTileAmt').textContent = r.amount > 0 ? wonShort(r.amount) : '—';
+      $('cvTileInc').textContent = r.amount > 0 ? '+' + wonShort(r.maxInc) : '—';
+      var effEl = $('cvTileEff');
+      if (r.effRate > 0) {
+        effEl.textContent = pct(r.effRate);
+        effEl.className = (r.effRate > LEGAL + 1e-9) ? 'red' : 'green';
+      } else {
+        effEl.textContent = '—';
+        effEl.className = 'dim';
+      }
+    } else {
+      big.className = 'res-amount blue';
+      $('cvCmp').hidden = true;
+      $('cvCmpNote').textContent = '';
+      if (!r.valid) {
+        big.textContent = '—';
+        sub.textContent = (i.monthly > 0)
+          ? '줄일 월세를 넣으면 필요한 보증금이 나옵니다. 지금 월세는 ' + won(i.monthly) + '입니다.'
+          : '줄일 월세를 넣어 주세요.';
+      } else {
+        big.textContent = won(r.needDeposit);
+        sub.textContent = '월세 ' + wonShort(r.amount) + '을 줄이는 대신 필요한 보증금 · 입력한 ' + pct(i.rate || LEGAL) + ' 기준';
+      }
+      $('cvTileAmt').textContent = r.amount > 0 ? wonShort(r.amount) : '—';
+      $('cvTileInc').textContent = r.valid ? wonShort(r.newMonthly) : '—';
+      $('cvTileEff').textContent = pct(i.rate || LEGAL);
+      $('cvTileEff').className = 'blue';
+    }
+
+    /* 배너 */
+    var b = [];
+    if (i.dir === 'toMonthly') {
+      if (!r.valid) {
+        b.push('<div class="banner">전환할 보증금을 넣으면 법정 상한 월세가 계산됩니다.</div>');
+      } else if (r.ask > 0) {
+        if (r.overMonthly > 1) {
+          b.push('<div class="banner bad"><b>법정 상한을 넘었습니다.</b> 제시안은 월 ' + won(r.overMonthly)
+            + '(연 ' + wonShort(r.overYear) + ') 많습니다. 실효 전환율 ' + pct(r.effRate)
+            + '는 상한 ' + pct(LEGAL) + '보다 ' + pct(r.effRate - LEGAL) + 'p 높습니다. 초과분은 반환을 청구할 수 있습니다(주임법 §10조의2).</div>');
+        } else if (r.ask > 0 && r.ask < i.monthly) {
+          b.push('<div class="banner ok">제시안이 지금 월세(' + won(i.monthly) + ')보다 낮습니다. 법정 상한 이내입니다.</div>');
+        } else {
+          b.push('<div class="banner ok">법정 상한 이내입니다. 상한까지 월 <b>' + won(r.overMonthly * -1) + '</b> 여유가 있습니다.</div>');
+        }
+      } else {
+        b.push('<div class="banner">집주인이 제시한 월세를 넣으면 <b>상한 초과 여부</b>와 초과액을 알려 드립니다.</div>');
+      }
+      if (r.valid && i.rate > 0 && Math.abs(i.rate - LEGAL) > 1e-9) {
+        b.push('<div class="banner">입력한 ' + pct(i.rate) + ' 기준 월세는 <b>' + won(r.rateMonthly)
+          + '</b>입니다. 법정 상한 기준(' + won(r.maxMonthly) + ')보다 ' + won(Math.abs(r.rateMonthly - r.maxMonthly))
+          + (r.rateMonthly > r.maxMonthly ? ' 많습니다.' : ' 적습니다.') + '</div>');
+      }
+    } else {
+      if (r.valid) {
+        b.push('<div class="banner">월세를 보증금으로 바꾸는 방향은 <b>법정 상한이 없습니다</b>(§7조의2는 보증금 → 월세만 규율). 집주인과 협상으로 정합니다. 법정 전환율 ' + pct(LEGAL) + '로 계산하면 <b>' + won(r.legalNeedDeposit) + '</b>입니다.</div>');
+      }
+      b.push('<div class="banner">보증금이 커지면 그만큼 목돈이 묶입니다. 3번 탭에서 전세·월세 총비용으로 비교해 보세요.</div>');
+    }
+    $('cvBanners').innerHTML = b.join('');
+
+    /* 내역 */
+    var h = '';
+    if (i.dir === 'toMonthly') {
+      if (!r.valid) {
+        h += '<p class="note" style="margin:0">전환할 보증금을 넣으면 단계별 계산이 나옵니다.</p>';
+      } else {
+        h += rowHTML('바꾸기 전', '보증금 ' + wonShort(i.deposit) + ' + 월세 ' + wonShort(i.monthly), wonShort(i.deposit + i.monthly * 12 / LEGAL) + ' 환산', 'minus');
+        h += rowHTML('월세로 돌리는 보증금', '전환되는 금액', wonShort(r.amount), 'sub');
+        h += rowHTML('월세 증가 (법정 최대)', wonShort(r.amount) + ' × ' + pct(LEGAL) + ' ÷ 12', '+' + won(r.maxInc));
+        h += rowHTML('바꾼 뒤 조건', '보증금 ' + wonShort(r.newDeposit) + ' + 월세 ' + wonShort(r.maxMonthly), wonShort(r.newDeposit + r.maxMonthly * 12 / LEGAL) + ' 환산', 'sub');
+        h += rowHTML('연 임대료', '월세 × 12개월', won(r.maxMonthly * 12), 'minus');
+        h += rowHTML('시장 전환율 참고 (부산 아파트 ' + pct(MARKET.busanApt) + ')', '같은 보증금을 시장 이율로 바꾸면', won(r.marketMonthly) + ' /월', 'minus');
+        if (r.ask > 0) {
+          h += rowHTML('집주인 제시안', '실효 전환율 ' + pct(r.effRate), won(r.ask) + ' /월', 'hl');
+          h += rowHTML('법정 상한 대비', '상한 ' + pct(LEGAL) + ' 기준 ' + won(r.maxMonthly), (r.overMonthly > 1 ? '+' : '') + won(r.overMonthly), r.overMonthly > 1 ? 'hl red' : 'hl green');
+        }
+        $('cvCmp').hidden = false;
+        $('cvCmp').innerHTML = '<table><thead><tr><th>같은 보증금 1억을 바꾸면</th><th>월세</th></tr></thead><tbody>'
+          + '<tr><td>법정 상한 ' + pct(LEGAL) + '</td><td class="hi">' + won(Math.round(100000000 * LEGAL / 12)) + '</td></tr>'
+          + '<tr><td>시장(부산 아파트) ' + pct(MARKET.busanApt) + '</td><td>' + won(Math.round(100000000 * MARKET.busanApt / 12)) + '</td></tr>'
+          + '<tr><td>시장(서울 아파트) ' + pct(MARKET.seoulApt) + '</td><td>' + won(Math.round(100000000 * MARKET.seoulApt / 12)) + '</td></tr>'
+          + '</tbody></table>';
+        $('cvCmpNote').innerHTML = '1억 원을 월세로 돌릴 때의 월세입니다. 법정 상한은 <b>기존 계약을 바꿀 때</b>만 적용되고, 새 계약은 시장 전환율로 정해집니다.';
+      }
+    } else {
+      if (!r.valid) {
+        h += '<p class="note" style="margin:0">줄일 월세를 넣으면 필요한 보증금이 나옵니다.</p>';
+      } else {
+        h += rowHTML('바꾸기 전', '보증금 ' + wonShort(i.deposit) + ' + 월세 ' + wonShort(i.monthly), wonShort(r.hwanBefore) + ' 환산', 'minus');
+        h += rowHTML('줄일 월세', '한 달 기준', wonShort(r.amount), 'sub');
+        h += rowHTML('필요한 보증금', wonShort(r.amount) + ' × 12 ÷ ' + pct(i.rate || LEGAL), '+' + won(r.needDeposit), 'hl');
+        h += rowHTML('바꾼 뒤 조건', '보증금 ' + wonShort(r.newDeposit) + ' + 월세 ' + wonShort(r.newMonthly), wonShort(r.hwanAfter) + ' 환산', 'sub');
+        h += rowHTML('연 임대료', '바꾼 뒤 월세 × 12개월', won(r.newMonthly * 12), 'minus');
+        h += rowHTML('법정 전환율 ' + pct(LEGAL) + '로 계산하면', '참고 기준', won(r.legalNeedDeposit), 'minus');
+        $('cvCmp').hidden = true;
+        $('cvCmpNote').textContent = '';
+      }
+    }
+    $('cvRows').innerHTML = h;
+  }
+
+  /* ─────────── 렌더: 2. 갱신 ─────────── */
+  function readRenew(){
+    var dRaw = String($('rnNewDeposit').value || '').replace(/[^0-9]/g, '');
+    var mRaw = String($('rnNewMonthly').value || '').replace(/[^0-9]/g, '');
+    return {
+      deposit: parseNum($('rnDeposit').value),
+      monthly: parseNum($('rnMonthly').value),
+      rate: parseRate($('rnRate').value),
+      contract: $('rnContract').value,
+      expire: $('rnExpire').value,
+      askDeposit: dRaw === '' ? null : Number(dRaw),
+      askMonthly: mRaw === '' ? null : Number(mRaw)
+    };
+  }
+
+  function addMonths(d, m){
+    var x = new Date(d.getTime());
+    var day = x.getDate();
+    x.setMonth(x.getMonth() + m);
+    if (x.getDate() < day) x.setDate(0);
+    return x;
+  }
+  function ymd(d){
+    if (!d || isNaN(d.getTime())) return '';
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '년 ' + m + '월 ' + dd + '일';
+  }
+  function parseDate(v){
+    if (!v) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function renderRenew(){
+    var i = readRenew();
+    var r = renewCalc(i);
+    LAST.rn = { i: i, r: r };
+
+    if (!r.hasInput) {
+      $('rnBig').textContent = '—';
+      $('rnSub').textContent = '보증금을 넣으면 5% 한도가 나옵니다.';
+      $('rnTileHwan').textContent = '—';
+      $('rnTileLimit').textContent = '—';
+      $('rnTileJudge').textContent = '—';
+      $('rnBanners').innerHTML = '';
+      $('rnCmp').innerHTML = '<p class="note" style="margin:12px">보증금과 월세를 넣으면 조건별 한도가 표로 나옵니다.</p>';
+      $('rnCmpNote').textContent = '';
+      $('rnRows').innerHTML = '';
+      return;
+    }
+
+    $('rnBig').textContent = '+' + won(r.limit);
+    $('rnSub').textContent = '환산보증금 ' + wonShort(r.hwan) + '의 20분의 1 · 갱신 후 보증금 ' + wonShort(r.maxDeposit)
+      + ' 또는 월세 ' + wonShort(r.maxMonthly);
+
+    $('rnTileHwan').textContent = wonShort(r.hwan);
+    $('rnTileLimit').textContent = wonShort(r.limit);
+    var jEl = $('rnTileJudge');
+    if (!r.hasAsk) { jEl.textContent = '제시안 없음'; jEl.className = 'dim'; }
+    else if (r.verdict === 'over') { jEl.textContent = pct(r.askHwanRate) + ' 초과'; jEl.className = 'red'; }
+    else if (r.verdict === 'warn') { jEl.textContent = '다툼 여지'; jEl.className = 'red'; }
+    else { jEl.textContent = '5% 이내'; jEl.className = 'green'; }
+
+    var b = [];
+    var hwanNote = (r.monthly > 0)
+      ? '<div class="banner">보증금과 월세가 섞여 있어 월세를 보증금으로 환산해 합친 금액(<b>환산보증금</b>)에 5%를 적용했습니다. 법문에 합산 식이 없어 실무·해설 방식을 쓴 것입니다.</div>'
+      : '';
+    if (r.hasAsk) {
+      if (r.verdict === 'over') {
+        b.push('<div class="banner bad"><b>환산보증금 기준 5%를 넘습니다.</b> 제시안은 ' + pct(r.askHwanRate) + ' 인상입니다. 초과분은 효력이 없고, 이미 냈다면 반환을 청구할 수 있습니다(§10조의2).</div>');
+      } else if (r.verdict === 'warn') {
+        b.push('<div class="banner"><b>환산으로는 5% 이내지만 한 항목이 5%를 넘습니다.</b> 보증금 ' + (r.askDepositRate >= 0 ? '+' : '') + pct(r.askDepositRate) + ' · 월세 ' + (r.askMonthlyRate >= 0 ? '+' : '') + pct(r.askMonthlyRate) + '. 갱신요구권을 행사한 상태라면 다툼 여지가 있습니다.</div>');
+      } else {
+        b.push('<div class="banner ok"><b>5% 이내입니다.</b> 환산 기준 ' + pct(r.askHwanRate) + ' 인상. 갱신요구권은 상한이지 의무가 아니니, 더 낮게 협의해도 됩니다.</div>');
+      }
+    } else {
+      b.push('<div class="banner">집주인이 제시한 보증금·월세를 넣으면 <b>5% 상한을 넘는지</b> 바로 판정합니다.</div>');
+    }
+    if (hwanNote) b.push(hwanNote);
+
+    /* 날짜 */
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var contract = parseDate(i.contract);
+    var expire = parseDate(i.expire);
+    var dateRows = [];
+    if (contract) {
+      var nextRaise = addMonths(contract, 12);
+      var passed = nextRaise <= today;
+      dateRows.push(['다음 증액 가능일', ymd(nextRaise) + (passed ? ' · 지금부터 청구 가능' : ' · 아직 1년이 안 됐습니다'),
+        '계약(마지막 증액)일로부터 1년']);
+    }
+    if (expire) {
+      var from = addMonths(expire, -6);
+      var to = addMonths(expire, -2);
+      var inWindow = today >= from && today <= to;
+      dateRows.push(['갱신요구권 행사 기간', ymd(from) + ' ~ ' + ymd(to) + (inWindow ? ' · 지금이 기간 안' : ''),
+        '만료 6개월 전 ~ 2개월 전']);
+    }
+
+    $('rnBanners').innerHTML = b.join('');
+
+    /* 표 */
+    function cell(d, m){ return '<td>' + wonShort(d) + ' / ' + wonShort(m) + '</td>'; }
+    var t = '<table><thead><tr><th>올리는 방법</th><th class="hi">보증금 / 월세</th><th>환산 인상률</th></tr></thead><tbody>';
+    t += '<tr><td>지금</td><td class="hi">' + wonShort(i.deposit) + ' / ' + wonShort(i.monthly) + '</td><td>0%</td></tr>';
+    t += '<tr><td>보증금만 최대</td>' + cell(r.maxDeposit, i.monthly) + '<td>+5%</td></tr>';
+    t += '<tr><td>월세만 최대</td>' + cell(i.deposit, r.maxMonthly) + '<td>+5%</td></tr>';
+    t += '<tr><td>반씩 나눠서</td>' + cell(r.halfDeposit, r.halfMonthly) + '<td>+5%</td></tr>';
+    t += '<tr><td>각각 5%씩</td>' + cell(r.eachDeposit, r.eachMonthly) + '<td>+5%</td></tr>';
+    if (r.hasAsk) {
+      t += '<tr><td>집주인 제시안</td>' + cell(r.askDeposit, r.askMonthly) + '<td class="hi">' + (r.askHwanRate >= 0 ? '+' : '') + pct(r.askHwanRate) + '</td></tr>';
+    }
+    t += '</tbody></table>';
+    $('rnCmp').innerHTML = t;
+    $('rnCmpNote').innerHTML = i.monthly > 0
+      ? '‘월세만 최대’로 올리면 월세 자체는 <b>+' + pct(r.monthlyOnlyRate) + '</b>이지만, 환산 합계로는 5%입니다. 법문은 항목별 20분의 1을 말하고 있어 한쪽만 크게 올리는 방식은 다툼 여지가 있습니다.'
+      : '지금은 순수 전세입니다. 월세로 돌리면 이 금액까지가 5% 한도(환산 기준)이고, 전세를 그대로 두려면 보증금만 올리면 됩니다.';
+
+    var h = '';
+    h += rowHTML('환산보증금', '보증금 ' + wonShort(i.deposit) + ' + 월세 ' + wonShort(i.monthly) + ' × 12 ÷ ' + pct(r.rate), wonShort(r.hwan), 'sub');
+    h += rowHTML('증액 한도', '환산보증금 × 20분의 1', won(r.limit));
+    if (dateRows.length) {
+      for (var d2 = 0; d2 < dateRows.length; d2++) {
+        h += rowHTML(dateRows[d2][0], dateRows[d2][2], dateRows[d2][1]);
+      }
+    }
+    $('rnRows').innerHTML = h;
+  }
+
+  /* ─────────── 렌더: 3. 비교 ─────────── */
+  function readCompare(){
+    return {
+      depositA: parseNum($('cpDepositA').value),
+      loanA: parseNum($('cpLoanA').value),
+      loanRate: parseRate($('cpLoanRate').value),
+      depositB: parseNum($('cpDepositB').value),
+      monthlyB: parseNum($('cpMonthlyB').value),
+      opp: parseRate($('cpOpp').value),
+      gross: parseNum($('cpGross').value),
+      year: $('cpYear').value,
+      youth: $('cpYouth').checked,
+      nohome: $('cpNohome').checked,
+      move: $('cpMove').checked
+    };
+  }
+
+  function renderCompare(){
+    var i = readCompare();
+    var r = compareCalc(i);
+    LAST.cp = { i: i, r: r };
+
+    if (!r.hasInput) {
+      $('cpBig').textContent = '—'; $('cpBig').className = 'res-amount';
+      $('cpSub').textContent = '두 조건을 넣으면 어느 쪽이 얼마나 싼지 나옵니다.';
+      $('cpTileA').textContent = '—';
+      $('cpTileB').textContent = '—';
+      $('cpTileCredit').textContent = '—';
+      $('cpBanners').innerHTML = '';
+      $('cpRows').innerHTML = '<p class="note" style="margin:0">전세 보증금·월세 조건을 넣으면 비용을 뜯어서 보여 드립니다.</p>';
+      $('cpCmp').hidden = true;
+      $('cpCmpNote').textContent = '';
+      return;
+    }
+
+    var big = $('cpBig'), sub = $('cpSub');
+    if (r.cheaper === 'jeonse') {
+      big.className = 'res-amount blue';
+      big.textContent = '전세가 ' + wonShort(r.diff) + ' 유리';
+      sub.textContent = '1년 기준 · 월 ' + wonShort(r.diffMonth) + ' 차이 · 2년이면 ' + wonShort(r.diff2);
+    } else if (r.cheaper === 'wolse') {
+      big.className = 'res-amount green';
+      big.textContent = '월세가 ' + wonShort(-r.diff) + ' 유리';
+      sub.textContent = '1년 기준 · 월 ' + wonShort(-r.diffMonth) + ' 차이 · 2년이면 ' + wonShort(-r.diff2);
+    } else {
+      big.className = 'res-amount';
+      big.textContent = '비슷해요';
+      sub.textContent = '1년 기준 비용 차이가 거의 없습니다.';
+    }
+
+    $('cpTileA').textContent = wonShort(r.costA);
+    $('cpTileB').textContent = wonShort(r.costB);
+    $('cpTileCredit').textContent = r.credit.eligible ? '-' + wonShort(r.creditCash) : '0원';
+    $('cpTileCredit').className = r.credit.eligible ? 'green' : 'dim';
+
+    /* 배너 */
+    var b = [];
+    if (!r.credit.eligible) {
+      var why = { gross: '총급여를 넣으면', nohome: '무주택 요건을 켜면', move: '전입신고 요건을 켜면', limit: '총급여 8,000만 원 초과라' };
+      if (r.credit.reason === 'limit') {
+        b.push('<div class="banner bad">총급여가 8,000만 원을 넘어 <b>월세 세액공제 대상이 아닙니다</b>. 월세 쪽 비용은 공제 없이 계산했습니다.</div>');
+      } else {
+        b.push('<div class="banner">' + (why[r.credit.reason] || '총급여와 요건을 넣으면') + ' 월세 세액공제 <b>연 ' + wonShort(i.monthlyB * 12 * 0.17) + ' 안팎</b>이 월세 비용에서 빠집니다.</div>');
+      }
+    } else {
+      b.push('<div class="banner ok">월세 세액공제 <b>' + won(r.credit.credit) + '</b>(공제율 ' + pct(r.credit.rate) + ' · 대상 월세 ' + wonShort(r.credit.base)
+        + ')을 반영했습니다. 지방소득세까지 ' + won(r.creditCash) + ' 효과입니다.</div>');
+    }
+
+    if (r.gapDeposit > 0) {
+      var cmp = r.rentVsLegal;
+      if (cmp > 1.001) {
+        b.push('<div class="banner bad">월세 조건을 전세와 비교하면 <b>법정 상한의 ' + pct(cmp, 0) + '</b> 수준입니다. 같은 보증금 차액 ' + wonShort(r.gapDeposit) + '에 대해 법정 상한 월세는 ' + won(r.legalMonthly) + '인데 ' + won(i.monthlyB) + '을 내고 있습니다.</div>');
+      } else {
+        b.push('<div class="banner ok">월세가 법정 상한 <b>' + won(r.legalMonthly) + '</b>보다 낮습니다(상한의 ' + pct(cmp, 0) + '). 전환 조건은 나쁘지 않습니다.</div>');
+      }
+    }
+
+    if (i.loanA > 0 && i.loanRate > 0) {
+      var diffRate = LEGAL - i.loanRate;
+      b.push('<div class="banner">전환율 ' + pct(LEGAL) + ' vs 전세대출 ' + pct(i.loanRate) + ' → 대출이 <b>' + pct(Math.abs(diffRate))
+        + 'p ' + (diffRate > 0 ? '쌉니다' : '비쌉니다') + '</b>. 대출 1억 원 기준 연 ' + won(Math.abs(diffRate) * 100000000) + ' 차이.</div>');
+    }
+    $('cpBanners').innerHTML = b.join('');
+
+    /* 내역 */
+    var h = '';
+    h += rowHTML('A 전세 · 대출 이자', r.loanA > 0 ? wonShort(r.loanA) + ' × ' + pct(i.loanRate) : '대출 없음', won(r.interestA), 'minus');
+    h += rowHTML('A 전세 · 내 돈 기회비용', wonShort(r.ownA) + ' × ' + pct(r.oppNet) + ' (세후)', won(r.oppA), 'minus');
+    h += rowHTML('A 전세 합계', '연간', won(r.costA), 'sub');
+    h += rowHTML('B 월세 · 월세', wonShort(i.monthlyB) + ' × 12개월', won(r.rentYear), 'minus');
+    h += rowHTML('B 월세 · 보증금 기회비용', wonShort(r.ownB) + ' × ' + pct(r.oppNet) + ' (세후)', won(r.oppB), 'minus');
+    if (r.credit.eligible) {
+      h += rowHTML('B 월세 · 세액공제', won(r.credit.credit) + ' × 1.1 (지방세 포함)', '-' + won(r.creditCash), 'minus');
+    }
+    h += rowHTML('B 월세 합계', '연간', won(r.costB), 'sub');
+    h += rowHTML('차이', 'B − A (' + (r.cheaper === 'jeonse' ? '전세가 유리' : (r.cheaper === 'wolse' ? '월세가 유리' : '비슷')) + ')',
+      (r.diff > 0 ? '+' : '') + won(r.diff), r.cheaper === 'jeonse' ? 'hl' : 'hl green');
+    $('cpRows').innerHTML = h;
+
+    if (r.gapDeposit > 0) {
+      $('cpCmp').hidden = false;
+      $('cpCmp').innerHTML = '<table><thead><tr><th>보증금 차액 ' + wonShort(r.gapDeposit) + ' 기준</th><th>월세</th></tr></thead><tbody>'
+        + '<tr><td>법정 상한 ' + pct(LEGAL) + '</td><td>' + won(r.legalMonthly) + '</td></tr>'
+        + '<tr><td>시장(부산 아파트) ' + pct(MARKET.busanApt) + '</td><td>' + won(r.marketMonthly) + '</td></tr>'
+        + '<tr><td>내가 낼 월세</td><td class="hi">' + won(i.monthlyB) + '</td></tr>'
+        + '</tbody></table>';
+      $('cpCmpNote').innerHTML = '내 월세를 전환율로 바꾸면 <b>' + pct(r.impliedRate) + '</b>입니다. 법정 상한 ' + pct(LEGAL)
+        + ', 부산 아파트 시장 전환율 ' + pct(MARKET.busanApt) + '와 비교해 보세요.';
+    } else {
+      $('cpCmp').hidden = true;
+      $('cpCmpNote').textContent = '';
+    }
+  }
+
+  /* ─────────── 전체 렌더 ─────────── */
+  var firstCalc = false;
+  function render(){
+    if (state.tab === 'convert') renderConvert();
+    else if (state.tab === 'renew') renderRenew();
+    else renderCompare();
+    if (!firstCalc) {
+      firstCalc = true;
+      if (window.cmTrack) window.cmTrack('calc_run', {tool: 'jeonse-wolse', tab: state.tab});
+    }
+  }
+
+  /* ─────────── 탭 ─────────── */
+  function setTab(tab){
+    state.tab = tab;
+    if (window.cmSetTab) window.cmSetTab(tab);
+    var btns = document.querySelectorAll('.tabs button[data-tab]');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute('aria-selected', btns[k].getAttribute('data-tab') === tab ? 'true' : 'false');
+    }
+    $('panel-convert').hidden = (tab !== 'convert');
+    $('panel-renew').hidden = (tab !== 'renew');
+    $('panel-compare').hidden = (tab !== 'compare');
+    render();
+  }
+
+  /* ─────────── 복사 ─────────── */
+  function copyText(text){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e){ ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? '결과를 복사했어요' : '복사가 안 돼요. 화면의 숫자를 직접 적어 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        toast('결과를 복사했어요 — 메모·카톡에 붙여넣으세요');
+      }).catch(fallback);
+    } else fallback();
+  }
+
+  function copyConvert(){
+    if (!LAST.cv || !LAST.cv.r.hasInput) { toast('먼저 보증금을 넣어 주세요'); return; }
+    var i = LAST.cv.i, r = LAST.cv.r;
+    var L = [];
+    L.push('[전세·월세 전환율 계산기] 법정 상한 ' + pct(LEGAL) + ' (기준금리 ' + pct(BASE_RATE) + ' + 2%)');
+    L.push('지금: 보증금 ' + won(i.deposit) + ' / 월세 ' + won(i.monthly));
+    if (i.dir === 'toMonthly') {
+      if (!r.valid) { toast('전환할 보증금을 넣어 주세요'); return; }
+      L.push('보증금 ' + won(r.amount) + ' → 월세 전환');
+      L.push('· 법정 최대 월세 증가 ' + won(r.maxInc) + ' → 월세 ' + won(r.maxMonthly));
+      L.push('· 바꾼 뒤: 보증금 ' + won(r.newDeposit) + ' + 월세 ' + won(r.maxMonthly));
+      if (r.ask > 0) L.push('· 집주인 제시 ' + won(r.ask) + ' (실효 ' + pct(r.effRate) + ') → ' + (r.overMonthly > 1 ? '상한 초과 월 ' + won(r.overMonthly) : '상한 이내'));
+    } else {
+      if (!r.valid) { toast('줄일 월세를 넣어 주세요'); return; }
+      L.push('월세 ' + won(r.amount) + ' 줄이기 → 필요한 보증금 ' + won(r.needDeposit));
+      L.push('· 바꾼 뒤: 보증금 ' + won(r.newDeposit) + ' + 월세 ' + won(r.newMonthly));
+    }
+    L.push('계산: https://chickenmuya.github.io/jeonse-wolse-calculator/');
+    copyText(L.join('\n'));
+  }
+
+  function copyRenew(){
+    if (!LAST.rn || !LAST.rn.r.hasInput) { toast('먼저 보증금을 넣어 주세요'); return; }
+    var i = LAST.rn.i, r = LAST.rn.r;
+    var L = [];
+    L.push('[갱신 5% 상한] 주택임대차보호법 §7② · 환산 전환율 ' + pct(r.rate));
+    L.push('지금: 보증금 ' + won(i.deposit) + ' / 월세 ' + won(i.monthly));
+    L.push('환산보증금 ' + won(r.hwan) + ' → 증액 한도 ' + won(r.limit));
+    L.push('· 보증금만: ' + won(r.maxDeposit));
+    L.push('· 월세만: ' + won(r.maxMonthly));
+    L.push('· 반씩: 보증금 ' + won(r.halfDeposit) + ' / 월세 ' + won(r.halfMonthly));
+    if (r.hasAsk) L.push('· 제시안: 보증금 ' + won(r.askDeposit) + ' / 월세 ' + won(r.askMonthly) + ' → 환산 ' + pct(r.askHwanRate) + ' (' + (r.verdict === 'over' ? '5% 초과' : r.verdict === 'warn' ? '다툼 여지' : '5% 이내') + ')');
+    L.push('계산: https://chickenmuya.github.io/jeonse-wolse-calculator/');
+    copyText(L.join('\n'));
+  }
+
+  function copyCompare(){
+    if (!LAST.cp || !LAST.cp.r.hasInput) { toast('두 조건을 먼저 넣어 주세요'); return; }
+    var i = LAST.cp.i, r = LAST.cp.r;
+    var L = [];
+    L.push('[전세 vs 월세] 1년 총주거비 비교');
+    L.push('A 전세 ' + won(i.depositA) + ' (대출 ' + won(r.loanA) + ' ' + pct(i.loanRate) + ') → 연 ' + won(r.costA));
+    L.push('B 월세 보증금 ' + won(i.depositB) + ' + 월 ' + won(i.monthlyB) + ' → 연 ' + won(r.costB));
+    if (r.credit.eligible) L.push('· 월세 세액공제 반영 ' + won(r.creditCash) + ' (지방세 포함)');
+    L.push('→ ' + (r.cheaper === 'jeonse' ? '전세가 ' : r.cheaper === 'wolse' ? '월세가 ' : '비슷 — ') + (r.cheaper === 'same' ? '' : won(Math.abs(r.diff)) + ' 유리'));
+    L.push('계산: https://chickenmuya.github.io/jeonse-wolse-calculator/');
+    copyText(L.join('\n'));
+  }
+
+  /* ─────────── 이벤트 ─────────── */
+  function bind(){
+    var money = document.querySelectorAll('input[data-money]');
+    for (var i = 0; i < money.length; i++){
+      (function(el){
+        el.addEventListener('input', function(){
+          var digits = el.value.replace(/[^0-9]/g, '').slice(0, 12);
+          el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+          render();
+        });
+      })(money[i]);
+    }
+
+    var rateInputs = ['cvRate', 'rnRate', 'cpLoanRate', 'cpOpp'];
+    for (var j = 0; j < rateInputs.length; j++){
+      (function(id){
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      })(rateInputs[j]);
+    }
+
+    var others = ['cpYear', 'cpYouth', 'cpNohome', 'cpMove', 'rnContract', 'rnExpire'];
+    for (var k = 0; k < others.length; k++){
+      (function(id){
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener('change', render);
+      })(others[k]);
+    }
+
+    /* 탭 */
+    var tabs = document.querySelectorAll('.tabs button[data-tab]');
+    for (var t = 0; t < tabs.length; t++){
+      (function(btn){
+        btn.addEventListener('click', function(){ setTab(btn.getAttribute('data-tab')); });
+      })(tabs[t]);
+    }
+
+    /* 방향 */
+    var dirs = document.querySelectorAll('#cvDir button[data-dir]');
+    for (var d = 0; d < dirs.length; d++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          state.amount[state.dir] = $('cvAmount').value;
+          state.dir = btn.getAttribute('data-dir');
+          $('cvAmount').value = state.amount[state.dir] || '';
+          for (var z = 0; z < dirs.length; z++){
+            dirs[z].setAttribute('aria-pressed', dirs[z] === btn ? 'true' : 'false');
+          }
+          render();
+        });
+      })(dirs[d]);
+    }
+
+    /* 프리셋 */
+    var chips = document.querySelectorAll('.wchip[data-fill]');
+    for (var c = 0; c < chips.length; c++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          var target = $(btn.getAttribute('data-fill'));
+          if (!target) return;
+          var v = btn.getAttribute('data-val');
+          if (target.hasAttribute('data-money')) {
+            target.value = v === '0' ? '' : Number(v).toLocaleString('ko-KR');
+          } else {
+            target.value = v;
+          }
+          var sibs = btn.parentNode.querySelectorAll('.wchip');
+          for (var s = 0; s < sibs.length; s++){
+            sibs[s].setAttribute('aria-pressed', sibs[s] === btn ? 'true' : 'false');
+          }
+          render();
+        });
+      })(chips[c]);
+    }
+
+    $('copyCv').addEventListener('click', copyConvert);
+    $('copyRn').addEventListener('click', copyRenew);
+    $('copyCpm').addEventListener('click', copyCompare);
+  }
+
+  /* ─────────── 시작 ─────────── */
+  function init(){
+    bind();
+    render();
+  }
+
+  /* ─────────── 검증용 ─────────── */
+  function selftest(){
+    var cases = [];
+    function check(name, pass, got){
+      cases.push({ name: name, pass: !!pass, got: got });
+    }
+    /* 법정 상한 */
+    check('법정 전환율 5.25%', Math.abs(LEGAL - 0.0525) < 1e-12, LEGAL);
+    check('보증금 1억 → 월세 437,500', Math.abs(100000000 * LEGAL / 12 - 437500) < 1, Math.round(100000000 * LEGAL / 12));
+
+    /* 1. 전환: 보증금 3억, 월세 0, 1억 전환 → 최대 월세 437,500 */
+    var c1 = convertCalc({ dir: 'toMonthly', deposit: 300000000, monthly: 0, amount: 100000000, rate: LEGAL, ask: 0 });
+    check('전환 최대 월세 437,500', Math.abs(c1.maxMonthly - 437500) < 1 && c1.newDeposit === 200000000, { maxMonthly: c1.maxMonthly, newDeposit: c1.newDeposit });
+
+    /* 상한 초과 판정: 제시 60만 → 초과 162,500 */
+    var c2 = convertCalc({ dir: 'toMonthly', deposit: 300000000, monthly: 0, amount: 100000000, rate: LEGAL, ask: 600000 });
+    check('제시 60만 → 초과 162,500', Math.abs(c2.overMonthly - 162500) < 1, { over: c2.overMonthly, eff: c2.effRate });
+    check('실효 전환율 7.2%', Math.abs(c2.effRate - 0.072) < 1e-9, c2.effRate);
+
+    /* 반전세(월세 50만) 전환: 2억 중 5,000만 → 월세 50만+21.875만 */
+    var c3 = convertCalc({ dir: 'toMonthly', deposit: 200000000, monthly: 500000, amount: 50000000, rate: LEGAL, ask: 0 });
+    check('반전세 전환 718,750', Math.abs(c3.maxMonthly - 718750) < 1, c3.maxMonthly);
+
+    /* 역방향: 월세 20만 줄이면 보증금 45,714,286 (5.25%) */
+    var c4 = convertCalc({ dir: 'toDeposit', deposit: 50000000, monthly: 700000, amount: 200000, rate: LEGAL, ask: 0 });
+    check('역방향 보증금 45,714,286', Math.abs(c4.needDeposit - 45714286) < 2, Math.round(c4.needDeposit));
+
+    /* 2. 갱신: 보증금 2억 + 월세 50만 → 환산 314,285,714, 한도 15,714,286 */
+    var r1 = renewCalc({ deposit: 200000000, monthly: 500000, rate: LEGAL, askDeposit: 0, askMonthly: 0 });
+    check('환산보증금 3억 1,428만', Math.abs(r1.hwan - (200000000 + 500000 * 12 / LEGAL)) < 1, Math.round(r1.hwan));
+    check('증액 한도 1,571만', Math.abs(r1.limit - r1.hwan * 0.05) < 1, Math.round(r1.limit));
+    check('월세만 최대 568,750', Math.abs(r1.maxMonthly - (500000 + r1.limit * LEGAL / 12)) < 1, Math.round(r1.maxMonthly));
+
+    /* 순수 전세 3억 → 한도 1,500만 */
+    var r2 = renewCalc({ deposit: 300000000, monthly: 0, rate: LEGAL, askDeposit: 0, askMonthly: 0 });
+    check('순수 전세 3억 한도 1,500만', Math.abs(r2.limit - 15000000) < 1, Math.round(r2.limit));
+
+    /* 5% 초과 판정: 3억 → 3억 2,000만 (6.67%) */
+    var r3 = renewCalc({ deposit: 300000000, monthly: 0, rate: LEGAL, askDeposit: 320000000, askMonthly: 0 });
+    check('6.67% 인상은 초과', r3.verdict === 'over', { verdict: r3.verdict, rate: r3.askHwanRate });
+
+    /* 다툼 여지: 보증금 그대로, 월세 50만 → 56만 (월세 +12%, 환산 +4.36%) */
+    var r4 = renewCalc({ deposit: 200000000, monthly: 500000, rate: LEGAL, askDeposit: 200000000, askMonthly: 560000 });
+    check('월세만 12% → 다툼 여지', r4.verdict === 'warn', { verdict: r4.verdict, hwanRate: r4.askHwanRate, mRate: r4.askMonthlyRate });
+
+    /* 월세만 57만이면 환산 5.09% → 초과 */
+    var r5 = renewCalc({ deposit: 200000000, monthly: 500000, rate: LEGAL, askDeposit: 200000000, askMonthly: 570000 });
+    check('월세 57만은 환산 5.09% → 초과', r5.verdict === 'over', { verdict: r5.verdict, hwanRate: r5.askHwanRate });
+
+    /* 3. 비교: 전세 3억 전액 자기자금 vs 월세 보증금 1,000만 + 70만 */
+    var p1 = compareCalc({
+      depositA: 300000000, loanA: 0, loanRate: 0.0463,
+      depositB: 10000000, monthlyB: 700000, opp: 0.035,
+      gross: 36000000, year: '2026', youth: true, nohome: true, move: true
+    });
+    check('A 비용 = 3억 × 3.5% × 0.846', Math.abs(p1.costA - 300000000 * 0.035 * (1 - 0.154)) < 1, Math.round(p1.costA));
+    check('세액공제 17% (월세 840만)', Math.abs(p1.credit.credit - 8400000 * 0.17) < 1 && p1.credit.rate === 0.17, { credit: p1.credit.credit, base: p1.credit.base });
+
+    /* 2027 기준 청년 17% + 한도 1,400만 */
+    var p2 = compareCalc({
+      depositA: 300000000, loanA: 0, loanRate: 0.0463,
+      depositB: 10000000, monthlyB: 1000000, opp: 0.035,
+      gross: 60000000, year: '2027', youth: true, nohome: true, move: true
+    });
+    check('2027 청년 17% · 월세 1,200만', Math.abs(p2.credit.base - 12000000) < 1 && p2.credit.rate === 0.17, { base: p2.credit.base, rate: p2.credit.rate });
+
+    /* 한도 초과: 2026 월세 120만(연 1,440만) → 한도 1,000만 */
+    var p5 = compareCalc({
+      depositA: 300000000, loanA: 0, loanRate: 0.0463,
+      depositB: 10000000, monthlyB: 1200000, opp: 0.035,
+      gross: 60000000, year: '2026', youth: false, nohome: true, move: true
+    });
+    check('2026 한도 1,000만 · 15%', Math.abs(p5.credit.base - 10000000) < 1 && p5.credit.rate === 0.15, { base: p5.credit.base, rate: p5.credit.rate, credit: p5.credit.credit });
+
+    /* 총급여 8,000만 초과 → 대상 아님 */
+    var p3 = compareCalc({
+      depositA: 300000000, loanA: 0, loanRate: 0.0463,
+      depositB: 10000000, monthlyB: 700000, opp: 0.035,
+      gross: 90000000, year: '2026', youth: true, nohome: true, move: true
+    });
+    check('총급여 9,000만 → 공제 0', p3.credit.credit === 0 && p3.credit.reason === 'limit', p3.credit.reason);
+
+    /* 대출 1억, 금리 4.63% → 이자 4,630,000 */
+    var p4 = compareCalc({
+      depositA: 300000000, loanA: 100000000, loanRate: 0.0463,
+      depositB: 10000000, monthlyB: 700000, opp: 0.035,
+      gross: 36000000, year: '2026', youth: true, nohome: true, move: true
+    });
+    check('대출 이자 463만', Math.abs(p4.interestA - 4630000) < 1, p4.interestA);
+    check('내 돈 2억 기회비용', Math.abs(p4.ownA - 200000000) < 1 && Math.abs(p4.oppA - 200000000 * 0.035 * 0.846) < 1, Math.round(p4.oppA));
+
+    /* 날짜 */
+    var dOk = parseDate('2027-02-28');
+    check('날짜 파싱 2027-02-28', dOk && dOk.getFullYear() === 2027 && dOk.getMonth() === 1 && dOk.getDate() === 28, dOk ? dOk.toISOString().slice(0, 10) : null);
+    check('깨진 날짜 거부', parseDate('202702-02-08') === null && parseDate('2027-02-31') === null, 'ok');
+    var nextRaise = addMonths(new Date(2025, 2, 1), 12);
+    check('1년 뒤 = 2026-03-01', nextRaise.getFullYear() === 2026 && nextRaise.getMonth() === 2 && nextRaise.getDate() === 1, nextRaise.toDateString());
+    var eom = addMonths(new Date(2026, 0, 31), 1);
+    check('1/31 + 1달 = 2/28', eom.getMonth() === 1 && eom.getDate() === 28, eom.toDateString());
+
+    return { legalRate: LEGAL, pass: cases.every(function(c){ return c.pass; }), cases: cases };
+  }
+
+  init();
+
+  window.jeonse = {
+    legal: LEGAL, base: BASE_RATE, market: MARKET,
+    convertCalc: convertCalc, renewCalc: renewCalc, compareCalc: compareCalc,
+    rentCredit: rentCredit, selftest: selftest, setTab: setTab, render: render
+  };
+})();
+</script>
+</body>
+</html>
